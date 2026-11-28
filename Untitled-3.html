@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кофейня "Дана Кофе"</title>
+    <style>
+        /* Базовые стили и цвета */
+        :root {
+            --primary-color: #6F4E37; /* Кофейный */
+            --secondary-color: #C4A484; /* Латте */
+            --bg-color: #FDFBF7; /* Кремовый фон */
+            --text-color: #3E2723; /* Темно-коричневый текст */
+            --accent-color: #E91E63; /* Розовый для акции Даны */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Шапка и навигация */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-bottom: 15px;
+            font-size: 2rem;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background-color: white;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Контент вкладок */
+        .tab-content {
+            display: none;
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            font-size: 2rem;
+        }
+
+        /* Стили для фотографий */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Стили для цен */
+        .price-list {
+            list-style: none;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .price-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px dashed var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        .price-list li:last-child {
+            border-bottom: none;
+        }
+
+        .price-list span {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Личный кабинет */
+        .account-box {
+            max-width: 450px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .account-box input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .account-box button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .account-box button:hover {
+            background-color: #5a3c2a;
+        }
+
+        .account-box button.logout {
+            background-color: #d32f2f;
+            margin-top: 15px;
+        }
+        
+        .account-box button.logout:hover {
+            background-color: #b71c1c;
+        }
+
+        /* Скидки */
+        .discount-card {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .discount-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Специальная акция для Даны */
+        .dana-promo {
+            background: linear-gradient(135deg, #ff4081, #c2185b);
+            border: 3px dashed #fff;
+        }
+
+        /* Карта */
+        .map-container {
+            width: 100%;
+            height: 450px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>☕ Дана Кофе</h1>
+        <nav>
+            <button class="tab-btn active" onclick="openTab('photos')">Фотогалерея</button>
+            <button class="tab-btn" onclick="openTab('prices')">Меню и Цены</button>
+            <button class="tab-btn" onclick="openTab('account')">Личный кабинет</button>
+            <button class="tab-btn" onclick="openTab('discounts')">Скидки и Акции</button>
+            <button class="tab-btn" onclick="openTab('map')">Как нас найти</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Вкладка 1: Фото -->
+        <section id="photos" class="tab-content active">
+            <h2>Атмосфера "Дана Кофе"</h2>
+            <div class="gallery">
+                <!-- Новые картинки из Pinterest -->
+                <img src="https://i.pinimg.com/736x/c4/d8/a6/c4d8a610f5165a06be5ee3ebf54e267d.jpg" alt="Фото 1">
+                <img src="https://i.pinimg.com/1200x/c6/95/5d/c6955d5dd80c74e2370deb91b7cc3e11.jpg" alt="Фото 2">
+                <img src="https://i.pinimg.com/736x/23/15/86/231586fc9bcd52cf5536f9fd789f157b.jpg" alt="Фото 3">
+            </div>
+        </section>
+
+        <!-- Вкладка 2: Цены -->
+        <section id="prices" class="tab-content">
+            <h2>Наше Меню</h2>
+            <ul class="price-list">
+                <li>Эспрессо <span>150 ₽</span></li>
+                <li>Американо <span>180 ₽</span></li>
+                <li>Капучино <span>250 ₽</span></li>
+                <li>Латте <span>260 ₽</span></li>
+                <li>Раф ванильный <span>280 ₽</span></li>
+                <li>Круассан с миндалем <span>200 ₽</span></li>
+                <li>Чизкейк Нью-Йорк <span>320 ₽</span></li>
+            </ul>
+        </section>
+
+        <!-- Вкладка 3: Личный кабинет -->
+        <section id="account" class="tab-content">
+            <h2>Личный кабинет</h2>
+            
+            <div class="account-box" id="login-form">
+                <p style="margin-bottom: 15px; text-align: center;">Войдите, чтобы копить баллы. Данные сохраняются в вашем браузере!</p>
+                <input type="text" id="userName" placeholder="Ваше Имя" required>
+                <input type="email" id="userEmail" placeholder="Ваш Email" required>
+                <button onclick="loginUser()">Войти / Сохранить</button>
+            </div>
+
+            <div class="account-box" id="profile-info" style="display: none; text-align: center;">
+                <h3 style="color: var(--primary-color); margin-bottom: 10px;">С возвращением!</h3>
+                <p style="font-size: 1.2rem;">Имя: <strong id="displayName"></strong></p>
+                <p style="font-size: 1.2rem; margin-bottom: 20px;">Email: <strong id="displayEmail"></strong></p>
+                <p style="background: #e8f5e9; color: #2e7d32; padding: 10px; border-radius: 8px;">
+                    У вас накоплено: <strong>150 баллов</strong> (демо)
+                </p>
+                <button class="logout" onclick="logoutUser()">Выйти из аккаунта</button>
+            </div>
+        </section>
+
+        <!-- Вкладка 4: Скидки -->
+        <section id="discounts" class="tab-content">
+            <h2>Выгодные предложения</h2>
+            
+            <div class="discount-card dana-promo">
+                <h3>💖 Акция "Как Дана"</h3>
+                <p>Приходите в кофейню с девушкой, чей вес <strong>как у Даны</strong> (или просто с любой прекрасной девушкой по имени Дана) — и получите <strong>ЛЮБОЙ КОФЕ БЕСПЛАТНО!</strong></p>
+                <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.8;">* Вес и имя проверяются на честном слове бариста.</p>
+            </div>
+
+            <div class="discount-card">
+                <h3>🔥 Счастливые часы</h3>
+                <p>Каждый день с 15:00 до 17:00 скидка <strong>20%</strong> на все напитки!</p>
+            </div>
+            <div class="discount-card" style="background: linear-gradient(135deg, #8d6e63, #4e342e);">
+                <h3>💳 Карта лояльности</h3>
+                <p>Купите 5 кофе — получите <strong>6-й в подарок!</strong> Спрашивайте карту у бариста.</p>
+            </div>
+        </section>
+
+        <!-- Вкладка 5: Карта -->
+        <section id="map" class="tab-content">
+            <h2>Ждем вас в гости!</h2>
+            <p style="text-align: center; margin-bottom: 20px; font-size: 1.2rem;">г. Екатеринбург, ул. Вайнера</p>
+            <div class="map-container">
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=60.596460%2C56.834417&mode=search&oid=1108460802&ol=biz&z=16" width="100%" height="100%" frameborder="0"></iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Дана Кофе. Все права защищены.</p>
+    </footer>
+
+    <!-- Скрипты -->
+    <script>
+        function openTab(tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        window.onload = function() {
+            const savedUser = localStorage.getItem('danaCoffeeUser');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                showProfile(user.name, user.email);
+            }
+        };
+
+        function loginUser() {
+            const nameInput = document.getElementById('userName').value.trim();
+            const emailInput = document.getElementById('userEmail').value.trim();
+
+            if (nameInput === '' || emailInput === '') {
+                alert("Пожалуйста, заполните имя и email!");
+                return;
+            }
+
+            const userData = { name: nameInput, email: emailInput };
+            localStorage.setItem('danaCoffeeUser', JSON.stringify(userData));
+
+            showProfile(nameInput, emailInput);
+        }
+
+        function showProfile(name, email) {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('profile-info').style.display = 'block';
+            
+            document.getElementById('displayName').innerText = name;
+            document.getElementById('displayEmail').innerText = email;
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('danaCoffeeUser');
+            
+            document.getElementById('userName').value = '';
+            document.getElementById('userEmail').value = '';
+
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('profile-info').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
